@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core System Modules Documentation - VPES Enrollment System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+            color: #333;
+            background: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 8.5in;
+            margin: 0 auto;
+            background: white;
+            padding: 1in;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px double #333;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .module {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+
+        .module-header {
+            background: #f0f0f0;
+            padding: 10px;
+            border-left: 4px solid #333;
+            margin-bottom: 15px;
+        }
+
+        .module-number {
+            font-weight: bold;
+            font-size: 18px;
+            color: #000;
+        }
+
+        .module-name {
+            font-size: 14px;
+            color: #555;
+            margin-top: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-block {
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .code-comment {
+            color: #008000;
+            font-style: italic;
+        }
+
+        .code-keyword {
+            color: #0000ff;
+            font-weight: bold;
+        }
+
+        .code-string {
+            color: #a31515;
+        }
+
+        .description {
+            text-align: justify;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fafafa;
+            border-left: 3px solid #4CAF50;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .description strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .technical-details {
+            margin-top: 10px;
+            padding-left: 15px;
+        }
+
+        .technical-details li {
+            margin-bottom: 5px;
+        }
+
+        @media print {
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+
+            .module {
+                page-break-inside: avoid;
+            }
+
+            .header {
+                border-bottom: 2px solid #000;
+            }
+        }
+
+        .metadata {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .language-tag {
+            display: inline-block;
+            background: #007ACC;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+    </style>
+    <!-- Navigation Bar HTML with Links -->
+<div class="navbar">
+    <div class="nav-container">
+        <div class="nav-title">
+            <span class="nav-icon">📚</span>
+            <span>Core System Modules</span>
+        </div>
+        <div class="version-tabs">
+            <a href="index.html" class="version-tab active">Version 1</a>
+            <a href="v2.html" class="version-tab">Version 2</a>
+            <a href="v3.html" class="version-tab">Version 3</a>
+        </div>
+    </div>
+</div>
+
+<!-- CSS for Navigation Bar -->
+<style>
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-title {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.version-tabs {
+    display: flex;
+    gap: 5px;
+    background: rgba(255,255,255,0.1);
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.version-tab {
+    padding: 8px 20px;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.version-tab:hover {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    text-decoration: none;
+}
+
+.version-tab.active {
+    background: white;
+    color: #667eea;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Add padding to body to account for fixed navbar */
+body {
+    padding-top: 60px;
+}
+</style>
+
+<!-- Optional: JavaScript to set active state based on current page -->
+<script>
+// Auto-detect current page and set active class
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop();
+    
+    document.querySelectorAll('.version-tab').forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.getAttribute('href') === currentPage) {
+            tab.classList.add('active');
+        }
+    });
+});
+</script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Core System Modules Documentation</h1>
+            <div class="subtitle">Vinzons Pilot Elementary School (VPES)</div>
+            <div class="subtitle">Technical Implementation Document</div>
+        </div>
+
+        <!-- Module 1 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">1. Application Submission Transaction Handler <span class="language-tag">PHP</span></div>
+                <div class="module-name">Module: api/submit_application.php → Application::create()</div>
+            </div>
+            <div class="code-block"><span class="code-keyword">public function</span> create($data, $user_id = <span class="code-keyword">null</span>, $firebase_uid = <span class="code-keyword">null</span>) {
+    <span class="code-keyword">try</span> {
+        $this->conn->beginTransaction();
+        <span class="code-comment">// Generates unique application ID in format VPES-YYYY-XXXXX</span>
+        $app_id = $this->generateApplicationId();
+        
+        <span class="code-comment">// Checks if submission token already exists in session to prevent duplicates</span>
+        <span class="code-keyword">if</span> (in_array($token, $_SESSION[<span class="code-string">'processed_tokens'</span>])) {
+            <span class="code-keyword">throw new</span> Exception(<span class="code-string">'Duplicate submission detected'</span>);
+        }
+        
+        <span class="code-comment">// Inserts application data with 50+ fields in single query</span>
+        $query = <span class="code-string">"INSERT INTO applications (...) VALUES (...)"</span>;
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute($values);
+        
+        <span class="code-comment">// Commits transaction if all operations succeed</span>
+        $this->conn->commit();
+        <span class="code-keyword">return</span> [<span class="code-string">'success'</span> => <span class="code-keyword">true</span>, <span class="code-string">'reference_number'</span> => $app_id];
+    } <span class="code-keyword">catch</span> (Exception $e) {
+        <span class="code-comment">// Rolls back all changes if any error occurs</span>
+        $this->conn->rollBack();
+        <span class="code-keyword">throw</span> $e;
+    }
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong> 
+                This module serves as the central processing unit for enrollment application submissions, implementing a robust transaction-based architecture to ensure data integrity across multiple database operations. The system handles both authenticated users through Firebase integration and guest submissions, maintaining consistency through PHP PDO transactions.
+                
+                <strong>Technical Implementation:</strong>
+                The module employs a multi-layered security approach beginning with token-based duplicate prevention. Each submission generates a unique token stored in PHP sessions with a rolling window of 100 recent submissions to prevent memory overflow. The application ID generation follows a sequential pattern (VPES-YYYY-XXXXX) where YYYY represents the current year and XXXXX is a zero-padded sequential number retrieved from the database to ensure uniqueness.
+                
+                <strong>Key Features:</strong>
+                The transaction handler processes over 50 form fields including student information, parent/guardian details, address data, and learning preferences in a single atomic operation. If any part of the submission fails, the entire transaction rolls back, preventing partial data corruption. The system also logs each submission attempt in an audit trail for accountability and debugging purposes. The module supports both synchronous processing for immediate feedback and implements proper error propagation for client-side handling.
+            </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">2. Form Validation System <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/applicationform.js → FormValidator::validateForm()</div>
+            </div>
+            <div class="code-block">validateForm() {
+    <span class="code-comment">// Clears previous validation errors</span>
+    <span class="code-keyword">this</span>.errors.clear();
+    <span class="code-keyword">let</span> isValid = <span class="code-keyword">true</span>;
+    <span class="code-keyword">let</span> firstInvalidField = <span class="code-keyword">null</span>;
+    
+    <span class="code-comment">// Validates all required fields that are not disabled</span>
+    <span class="code-keyword">const</span> requiredFields = <span class="code-keyword">this</span>.form.querySelectorAll(<span class="code-string">'[required]:not(:disabled)'</span>);
+    requiredFields.forEach(field => {
+        <span class="code-keyword">if</span> (!<span class="code-keyword">this</span>.validateField(field) && !firstInvalidField) {
+            firstInvalidField = field;
+            isValid = <span class="code-keyword">false</span>;
+        }
+    });
+    
+    <span class="code-comment">// Scrolls to first error and displays error summary</span>
+    <span class="code-keyword">if</span> (!isValid && firstInvalidField) {
+        <span class="code-keyword">this</span>.scrollToError(firstInvalidField);
+        <span class="code-keyword">this</span>.showSummaryError();
+    }
+    <span class="code-keyword">return</span> isValid;
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong>
+                The form validation system implements a comprehensive client-side validation framework that provides immediate feedback to users while reducing server load from invalid submissions. This module ensures data quality at the point of entry through multi-level validation strategies including format validation, business rule enforcement, and conditional requirement checking.
+                
+                <strong>Technical Implementation:</strong>
+                The validation engine utilizes JavaScript Map objects for efficient error state management, maintaining a centralized repository of field-specific errors. The system implements event-driven validation through multiple DOM events (blur, input, change) with appropriate debouncing for text inputs to prevent excessive validation calls. Regular expressions are employed for structured data validation including email addresses (RFC 5322 compliant), Philippine mobile numbers (09XX-XXX-XXXX format), and the 12-digit Learner Reference Number (LRN) format mandated by DepEd.
+                
+                <strong>Key Features:</strong>
+                The module includes intelligent conditional validation where fields become required based on user selections (e.g., returning learner fields only validate when "Returning Learner: Yes" is selected). It implements smooth scroll-to-error functionality with visual highlighting through CSS animations, improving user experience by directing attention to problematic fields. The validation system also features real-time password strength evaluation with dynamic requirement indicators, cross-field validation for address synchronization, and age calculation with automatic correction based on birthdate input. Error messages are contextually relevant and displayed in multiple formats: inline field errors, grouped summaries, and floating notifications for critical issues.
+            </div>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">3. Document Upload Handler <span class="language-tag">PHP</span></div>
+                <div class="module-name">Module: api/upload_document_enhanced.php</div>
+            </div>
+            <div class="code-block"><span class="code-comment">// File size validation (5MB limit)</span>
+<span class="code-keyword">if</span> ($file[<span class="code-string">'size'</span>] > 5 * 1024 * 1024) {
+    <span class="code-keyword">throw new</span> Exception(<span class="code-string">'File size must be less than 5MB'</span>);
+}
+
+<span class="code-comment">// File type validation</span>
+$allowed_types = [<span class="code-string">'image/jpeg'</span>, <span class="code-string">'image/jpg'</span>, <span class="code-string">'image/png'</span>, <span class="code-string">'application/pdf'</span>];
+<span class="code-keyword">if</span> (!in_array($file[<span class="code-string">'type'</span>], $allowed_types)) {
+    <span class="code-keyword">throw new</span> Exception(<span class="code-string">'Invalid file type'</span>);
+}
+
+<span class="code-comment">// Generates unique filename with timestamp and random ID</span>
+$filename = $db_application_id . <span class="code-string">'_'</span> . $document_type . <span class="code-string">'_'</span> . time() . <span class="code-string">'_'</span> . uniqid() . <span class="code-string">'.'</span> . $file_extension;
+move_uploaded_file($file[<span class="code-string">'tmp_name'</span>], $file_path);
+
+<span class="code-comment">// Stores file metadata in database</span>
+$query = <span class="code-string">"INSERT INTO documents (application_id, document_type, file_name, file_path, file_size, mime_type) 
+         VALUES (?, ?, ?, ?, ?, ?)"</span>;
+$stmt->execute([$db_application_id, $document_type, $file[<span class="code-string">'name'</span>], $relative_path, $file[<span class="code-string">'size'</span>], $file[<span class="code-string">'type'</span>]]);</div>
+            <div class="description">
+                <strong>Purpose:</strong>
+                The document upload handler manages the secure receipt, validation, storage, and tracking of enrollment requirement documents. This module ensures document integrity while preventing malicious file uploads and maintaining organized file storage with proper database referencing for retrieval and verification purposes.
+                
+                <strong>Technical Implementation:</strong>
+                The system implements multi-level file validation beginning with MIME type verification against a whitelist of allowed formats (JPEG, PNG, PDF) to prevent executable file uploads. File size validation enforces a 5MB limit to optimize storage and prevent denial-of-service attacks through large file uploads. The filename generation algorithm combines the application ID, document type identifier, Unix timestamp, and PHP's uniqid() function to guarantee unique filenames even in high-concurrency scenarios. Files are organized in a year-month directory structure (uploads/documents/YYYY-MM/) facilitating efficient file system management and backup procedures.
+                
+                <strong>Key Features:</strong>
+                The module supports both new uploads and document replacement with version tracking through timestamp-based naming. It implements atomic file operations where database records are only created after successful file storage, with automatic cleanup of uploaded files if database operations fail. The system maintains comprehensive metadata including original filename, file size, MIME type, upload timestamp, and storage path for audit trails. Security measures include directory traversal prevention through basename() validation, execution prevention through .htaccess rules in upload directories, and file type validation through both MIME type checking and file extension verification. The module also supports batch upload processing for multiple documents and implements proper error handling with detailed logging for troubleshooting.
+            </div>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">4. Firebase Authentication Integration <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/landingPage.js</div>
+            </div>
+            <div class="code-block">onAuthStateChanged(auth, <span class="code-keyword">async</span> (user) => {
+    <span class="code-keyword">if</span> (user && user.emailVerified) {
+        <span class="code-comment">// Updates last login timestamp in Firestore</span>
+        <span class="code-keyword">const</span> userRef = doc(db, <span class="code-string">'users'</span>, user.uid);
+        <span class="code-keyword">await</span> setDoc(userRef, { 
+            lastLoginAt: serverTimestamp() 
+        }, { merge: <span class="code-keyword">true</span> });
+        
+        <span class="code-comment">// Updates UI to show authenticated state</span>
+        showAuthenticatedUI(user);
+    } <span class="code-keyword">else</span> {
+        <span class="code-comment">// Shows guest interface for non-authenticated users</span>
+        showGuestUI();
+    }
+});</div>
+            <div class="description">
+                <strong>Purpose:</strong>
+                This authentication module provides seamless integration between Firebase Authentication and the enrollment system's MySQL database, maintaining synchronized user states across both platforms. It implements real-time authentication monitoring to dynamically adjust the user interface based on authentication status, ensuring appropriate access control and personalized user experiences.
+                
+                <strong>Technical Implementation:</strong>
+                The module utilizes Firebase's onAuthStateChanged observer pattern to maintain persistent authentication state monitoring across page refreshes and browser sessions. When authentication state changes are detected, the system performs dual synchronization: updating Firestore with login timestamps using serverTimestamp() for timezone-independent tracking, and triggering MySQL synchronization through custom API endpoints. The email verification check ensures only validated users access authenticated features, implementing a two-factor verification approach combining possession (email access) and knowledge (password).
+                
+                <strong>Key Features:</strong>
+                The integration supports multiple authentication providers including email/password and potential OAuth providers through Firebase's unified authentication interface. It implements graceful degradation where guest users can still submit applications with limited features, storing their data in sessionStorage for later account linking. The system maintains authentication tokens with automatic refresh handling, preventing session expiration during long form completion. User interface updates are performed through dedicated functions (showAuthenticatedUI/showGuestUI) that modify navigation menus, enable restricted features, and display user-specific information. The module also handles edge cases including email verification reminders, account linking for guest-to-authenticated transitions, and proper cleanup of authentication listeners to prevent memory leaks.
+            </div>
+        </div>
+
+        <!-- Module 5 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">5. Philippine Location API Integration <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/applicationform.js → PhilippineLocationSelector</div>
+            </div>
+            <div class="code-block"><span class="code-keyword">async</span> loadProvinces(selectedCode = <span class="code-string">""</span>) {
+    <span class="code-comment">// Fetches province data from Philippine Standard Geographic Code API</span>
+    <span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(<span class="code-string">"https://psgc.gitlab.io/api/provinces/"</span>);
+    <span class="code-keyword">const</span> provinces = <span class="code-keyword">await</span> response.json();
+    
+    <span class="code-comment">// Populates dropdown with sorted province names</span>
+    provinces.sort((a, b) => a.name.localeCompare(b.name));
+    provinces.forEach((province) => {
+        <span class="code-keyword">const</span> option = document.createElement(<span class="code-string">"option"</span>);
+        option.value = province.code;
+        option.textContent = province.name.toUpperCase();
+        <span class="code-keyword">this</span>.provinceSelect.appendChild(option);
+    });
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong>
+                The Philippine Location API integration module provides accurate and up-to-date geographic data for address selection, utilizing the official Philippine Standard Geographic Code (PSGC) API. This ensures compliance with government standards for location data while providing a user-friendly cascading dropdown interface for selecting provinces, cities/municipalities, and barangays.
+                
+                <strong>Technical Implementation:</strong>
+                The module implements an asynchronous data loading pattern using JavaScript's Fetch API with proper error handling and timeout mechanisms. Location data is dynamically loaded based on hierarchical relationships: provinces load independently, cities/municipalities load based on selected province codes, and barangays load based on selected city/municipality codes. The system implements intelligent caching through a JavaScript Map object to store previously fetched location data, reducing API calls and improving response times for frequently selected locations. All location names are standardized to uppercase for consistency with government document formats.
+                
+                <strong>Key Features:</strong>
+                The cascading dropdown system automatically clears and disables child dropdowns when parent selections change, preventing invalid location combinations. It supports pre-population of saved addresses for returning users through the selectedCode parameter, enabling form restoration from saved sessions. The module includes comprehensive error handling with fallback mechanisms when the PSGC API is unavailable, displaying cached data or manual input fields. Performance optimizations include debounced API calls to handle rapid selection changes, lazy loading of location data only when dropdowns are accessed, and alphabetical sorting of options for easier user navigation. The system also maintains location codes alongside names for database storage, ensuring data can be updated if official location names change while maintaining referential integrity.
+            </div>
+        </div>
+
+        <!-- Module 6 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">6. Session Storage Auto-Save <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/applicationform.js → FormAutoSave</div>
+            </div>
+            <div class="code-block">saveFormData() {
+    <span class="code-keyword">const</span> formData = <span class="code-keyword">new</span> FormData(<span class="code-keyword">this</span>.form);
+    <span class="code-keyword">const</span> data = {};
+    
+    <span class="code-comment">// Converts form data to object for storage</span>
+    <span class="code-keyword">for</span> (<span class="code-keyword">let</span> [key, value] <span class="code-keyword">of</span> formData.entries()) {
+        <span class="code-keyword">if</span> (data[key]) {
+            <span class="code-comment">// Handles multiple values (checkboxes)</span>
+            data[key] = Array.isArray(data[key]) ? [...data[key], value] : [data[key], value];
+        } <span class="code-keyword">else</span> {
+            data[key] = value;
+        }
+    }
+    
+    <span class="code-comment">// Saves to sessionStorage with timestamp</span>
+    data.lastSaved = <span class="code-keyword">new</span> Date().toISOString();
+    sessionStorage.setItem(<span class="code-keyword">this</span>.storageKey, JSON.stringify(data));
+    <span class="code-keyword">this</span>.showSaveIndicator();
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong>
+                The session storage auto-save module implements a robust data persistence mechanism that prevents loss of user input due to browser crashes, accidental navigation, or session timeouts. This significantly improves user experience by allowing seamless continuation of incomplete applications without re-entering data, particularly important for lengthy enrollment forms with multiple sections.
+                
+                <strong>Technical Implementation:</strong>
+                The module employs browser sessionStorage API for temporary data persistence, choosing sessionStorage over localStorage to ensure data privacy by automatic clearing when the browser tab closes. Form data serialization uses the FormData API to capture all form inputs including files references, with special handling for multiple-value inputs like checkbox groups and multi-select dropdowns. The save mechanism is triggered through debounced event listeners on input, change, and blur events, with different debounce delays optimized for various input types (100ms for selections, 500ms for text input) to balance between data safety and performance.
+                
+                <strong>Key Features:</strong>
+                The auto-save system includes intelligent data restoration that handles complex form states including conditional sections, cascading dropdowns, and dynamically loaded content. It preserves not just values but also field states (disabled/enabled) and validation states. The module implements versioning through timestamps, allowing detection of stale data and providing users with information about when their data was last saved. Storage optimization includes compression of large text fields and removal of redundant data, staying within browser storage limits (typically 5-10MB for sessionStorage). The visual save indicator provides immediate feedback through subtle animations and temporary notifications, building user confidence in the system. The module also handles edge cases including storage quota exceeded errors with graceful degradation, selective field exclusion for sensitive data like passwords, and cross-tab synchronization for users with multiple application tabs open.
+            </div>
+        </div>
+
+        <!-- Module 7 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">7. Dashboard Data Synchronization <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/studentDashboard.js</div>
+            </div>
+            <div class="code-block"><span class="code-keyword">async</span> loadApplicationData() {
+    <span class="code-comment">// Gets fresh authentication token</span>
+    <span class="code-keyword">const</span> idToken = <span class="code-keyword">await</span> currentUser.getIdToken(<span class="code-keyword">true</span>);
+    
+    <span class="code-comment">// Fetches application data with authentication</span>
+    <span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(apiUrl, {
+        headers: {
+            <span class="code-string">'Authorization'</span>: <span class="code-string">`Bearer ${idToken}`</span>,
+            <span class="code-string">'Content-Type'</span>: <span class="code-string">'application/json'</span>
+        }
+    });
+    
+    <span class="code-comment">// Updates all dashboard sections with latest data</span>
+    <span class="code-keyword">if</span> (result.success) {
+        updateDashboardFromAPI(result.data);
+        populateAllSections(result.data);
+    }
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong>
+                The dashboard data synchronization module provides real-time updates of application status, document verification progress, and administrative notifications to enrolled students. This creates a dynamic, responsive dashboard that reflects the current state of the enrollment process without requiring manual page refreshes, enhancing transparency and reducing anxiety for applicants awaiting decisions.
+                
+                <strong>Technical Implementation:</strong>
+                The module implements JWT-based authentication using Firebase ID tokens with automatic refresh handling to maintain secure API access throughout extended dashboard sessions. Data fetching uses async/await patterns with comprehensive error handling, implementing retry logic with exponential backoff for failed requests. The system employs a differential update mechanism that compares new data with existing DOM content, only updating changed elements to minimize DOM manipulation overhead and prevent UI flickering. Response caching with timestamp-based invalidation reduces unnecessary API calls while ensuring data freshness.
+                
+                <strong>Key Features:</strong>
+                The synchronization system supports multiple dashboard sections including application status timeline, document upload progress, personal information review, and notification center, all updated from a single API response to minimize network requests. It implements intelligent polling with adaptive intervals: frequent updates (30 seconds) for pending applications and reduced frequency (5 minutes) for completed applications. The module provides visual feedback during updates through subtle loading indicators that don't disrupt user interaction. Status transitions trigger animated updates with color changes and icon animations to draw attention to important changes. The system handles both partial and complete data updates, gracefully degrading when certain data points are unavailable. Error states are clearly communicated with retry options, and the module maintains data consistency by validating response schemas before applying updates. Accessibility features include ARIA live regions for screen reader announcements of status changes.
+            </div>
+        </div>
+
+        <!-- Module 8 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">8. Password Strength Validation <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/loginSignUp.js</div>
+            </div>
+            <div class="code-block">validatePassword(password) {
+    <span class="code-comment">// Checks multiple password requirements</span>
+    <span class="code-keyword">const</span> requirements = {
+        minLength: password.length >= 8,
+        hasUppercase: /[A-Z]/.test(password),
+        hasLowercase: /[a-z]/.test(password),
+        hasNumber: /\d/.test(password)
+    };
+    
+    <span class="code-comment">// Returns validation status and missing requirements</span>
+    <span class="code-keyword">const</span> isValid = Object.values(requirements).every(req => req);
+    <span class="code-keyword">return</span> { isValid, requirements };
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong>
+                The password strength validation module enforces security best practices for user account creation while providing real-time feedback to guide users in creating strong, memorable passwords. This module balances security requirements with user experience, preventing weak passwords that could compromise account security while avoiding overly complex requirements that lead to forgotten passwords and account recovery issues.
+                
+                <strong>Technical Implementation:</strong>
+                The validation logic uses regular expression patterns to verify character class requirements, providing granular feedback on specific missing elements rather than generic error messages. The module implements a progressive enhancement approach where password strength is calculated as users type, with visual indicators updating in real-time through CSS classes and dynamic styling. The requirements object structure allows for easy configuration of password policies and potential future enhancements like special character requirements or dictionary word checking.
+                
+                <strong>Key Features:</strong>
+                The real-time validation provides immediate visual feedback through color-coded strength indicators (red for weak, yellow for fair, green for strong) with accompanying text descriptions. Individual requirement checkmarks update as users meet each criterion, providing clear guidance on what's needed for a valid password. The module includes password strength scoring that goes beyond basic validation, considering factors like character variety and pattern complexity. It implements smart password suggestions for common weakness patterns, such as suggesting number substitutions or capitalization strategies. The system prevents common weak passwords through blacklist checking against known compromised passwords and obvious patterns like "password123" or "admin2024". The module also provides password visibility toggle functionality with security considerations, automatically hiding passwords after a period of inactivity. Accessibility features include ARIA descriptions for screen readers announcing requirement changes and keyboard navigation support for all interactive elements.
+            </div>
+        </div>
+
+        <!-- Module 9 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">9. Database Location Decoder <span class="language-tag">PHP</span></div>
+                <div class="module-name">Module: classes/Application.php → decodeLocation()</div>
+            </div>
+            <div class="code-block"><span class="code-keyword">private function</span> decodeLocation($code, $type = <span class="code-string">'province'</span>, $parentCode = <span class="code-keyword">null</span>) {
+    <span class="code-comment">// Checks cache to avoid repeated API calls</span>
+    $cache_key = <span class="code-string">"{$type}_{$code}"</span>;
+    <span class="code-keyword">if</span> (isset($this->location_cache[$cache_key])) {
+        <span class="code-keyword">return</span> $this->location_cache[$cache_key];
+    }
+    
+    <span class="code-comment">// Fetches location name from PSGC API based on code</span>
+    $url = <span class="code-string">"https://psgc.gitlab.io/api/provinces/{$parentCode}/cities-municipalities/"</span>;
+    $data = @file_get_contents($url);
+    $locations = json_decode($data, <span class="code-keyword">true</span>);
+    
+    <span class="code-comment">// Finds matching location and caches result</span>
+    <span class="code-keyword">foreach</span> ($locations <span class="code-keyword">as</span> $location) {
+        <span class="code-keyword">if</span> ($location[<span class="code-string">'code'</span>] === $code) {
+            $name = $location[<span class="code-string">'name'</span>];
+            $this->location_cache[$cache_key] = $name;
+            <span class="code-keyword">return</span> $name;
+        }
+    }
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong>
+                The database location decoder module serves as a server-side complement to the client-side location selector, converting stored location codes into human-readable names for reports, documents, and administrative interfaces. This ensures that location data remains consistent and updatable even if official location names change, while maintaining the efficiency of storing codes rather than full text in the database.
+                
+                <strong>Technical Implementation:</strong>
+                The module implements a memory-based caching mechanism using PHP arrays to store decoded location names within the request lifecycle, significantly reducing API calls for repeated location lookups in batch operations. The hierarchical API structure requires parent codes for child location lookups, which the module manages through parameter passing and relationship tracking. Error suppression using the @ operator for file_get_contents prevents API failures from breaking application flow, with fallback to returning the original code if decoding fails. The system uses stream context options to implement timeouts and prevent hanging on slow API responses.
+                
+                <strong>Key Features:</strong>
+                The caching system maintains decoded locations for the duration of the PHP request, particularly beneficial when processing multiple applications or generating reports that reference the same locations repeatedly. The module supports three-level location hierarchy (province, city/municipality, barangay) with appropriate API endpoint selection based on the type parameter. It implements graceful degradation where location codes are returned unchanged if API decoding fails, ensuring application continuity even during API outages. The system includes logging mechanisms for tracking API failures and cache hit rates for performance monitoring. Batch processing optimization allows decoding multiple locations in a single operation for report generation. The module also maintains compatibility with both old and new PSGC code formats through version detection and appropriate API endpoint selection. Security features include URL validation to prevent injection attacks and rate limiting awareness to avoid API throttling during high-volume operations.
+            </div>
+        </div>
+
+        <!-- Module 10 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">10. Application Status Update Handler <span class="language-tag">PHP</span></div>
+                <div class="module-name">Module: api/update_application_status.php</div>
+            </div>
+            <div class="code-block"><span class="code-comment">// Updates application status with validation</span>
+$query = <span class="code-string">"UPDATE applications SET status = ?, updated_at = NOW() WHERE id = ?"</span>;
+$stmt = $db->prepare($query);
+$stmt->execute([$status, $application_id]);
+
+<span class="code-comment">// Logs status change for audit trail</span>
+$log_query = <span class="code-string">"INSERT INTO application_logs (application_id, action, description, performed_by) 
+             VALUES (?, 'STATUS_CHANGE', ?, ?)"</span>;
+$log_stmt = $db->prepare($log_query);
+$log_stmt->execute([$application_id, <span class="code-string">"Status changed to {$status}"</span>, $user_id]);</div>
+            <div class="description">
+                <strong>Purpose:</strong>
+                The application status update handler manages the complete lifecycle of enrollment applications through defined status transitions, maintaining a comprehensive audit trail for accountability and process tracking. This module ensures that application progression follows business rules while providing transparency to both applicants and administrators through detailed logging of all status changes and associated actions.
+                
+                <strong>Technical Implementation:</strong>
+                The module implements a state machine pattern with defined status transitions (DRAFT → SUBMITTED → UNDER_REVIEW → APPROVED/REJECTED → ENROLLED), preventing invalid status changes through validation logic. Database updates use prepared statements with parameterized queries to prevent SQL injection while maintaining transaction consistency. The audit logging system captures not only status changes but also metadata including timestamps, user identification, and optional notes explaining the status change reason. The NOW() MySQL function ensures server-synchronized timestamps regardless of client timezone differences.
+                
+                <strong>Key Features:</strong>
+                The status management system supports both automated status updates triggered by system events (document upload completion, payment confirmation) and manual updates by authorized administrators with role-based access control. It implements optimistic locking through timestamp comparison to prevent concurrent update conflicts in multi-user environments. The audit trail provides complete traceability with immutable logs that cannot be deleted or modified, supporting compliance requirements and dispute resolution. Status transitions trigger cascade updates to related records, such as updating document verification status when applications are approved. The module includes notification triggers that can initiate email or SMS notifications to applicants when their status changes. Bulk status updates are supported for administrative efficiency, allowing multiple applications to be processed simultaneously with individual logging for each change. The system also maintains status history with the ability to query previous states and generate timeline visualizations for application progress tracking. Error handling includes rollback mechanisms for failed updates and detailed error logging for troubleshooting status update issues.
+            </div>
+        </div>
+
+        <div class="metadata">
+            <p><strong>Document Version:</strong> 1.0</p>
+            <p><strong>System:</strong> Vinzons Pilot Elementary School (VPES)</p>
+            <p><strong>Technologies:</strong> PHP 7.4+, JavaScript ES6+, MySQL 5.7+, Firebase Authentication</p>
+            <p><strong>Total Lines of Code:</strong> ~15,000 lines</p>
+            <p><strong>Prepared for:</strong> Capstone Project Submission</p>
+            <p><strong>Date:</strong> September 2025</p>
+        </div>
+    </div>
+</body>
+</html>

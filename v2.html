@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core System Modules Documentation - VPES Enrollment System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 8.5in;
+            margin: 0 auto;
+            background: white;
+            padding: 1in;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px double #333;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .module {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+
+        .module-header {
+            background: #f0f0f0;
+            padding: 10px;
+            border-left: 4px solid #333;
+            margin-bottom: 15px;
+        }
+
+        .module-number {
+            font-weight: bold;
+            font-size: 18px;
+            color: #000;
+        }
+
+        .module-name {
+            font-size: 14px;
+            color: #555;
+            margin-top: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-block {
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .code-comment {
+            color: #008000;
+            font-style: italic;
+        }
+
+        .code-keyword {
+            color: #0000ff;
+            font-weight: bold;
+        }
+
+        .code-string {
+            color: #a31515;
+        }
+
+        .description {
+            text-align: justify;
+            margin-top: 15px;
+            padding: 10px;
+            background: #fafafa;
+            border-left: 3px solid #4CAF50;
+            font-size: 14px;
+        }
+
+        .description strong {
+            color: #2c3e50;
+        }
+
+        @media print {
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+
+            .module {
+                page-break-inside: avoid;
+            }
+
+            .header {
+                border-bottom: 2px solid #000;
+            }
+        }
+
+        .metadata {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .language-tag {
+            display: inline-block;
+            background: #007ACC;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+    </style>
+    <!-- Navigation Bar HTML with Links -->
+<div class="navbar">
+    <div class="nav-container">
+        <div class="nav-title">
+            <span class="nav-icon">📚</span>
+            <span>Core System Modules</span>
+        </div>
+        <div class="version-tabs">
+            <a href="index.html" class="version-tab active">Version 1</a>
+            <a href="v2.html" class="version-tab">Version 2</a>
+            <a href="v3.html" class="version-tab">Version 3</a>
+        </div>
+    </div>
+</div>
+
+<!-- CSS for Navigation Bar -->
+<style>
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-title {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.version-tabs {
+    display: flex;
+    gap: 5px;
+    background: rgba(255,255,255,0.1);
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.version-tab {
+    padding: 8px 20px;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.version-tab:hover {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    text-decoration: none;
+}
+
+.version-tab.active {
+    background: white;
+    color: #667eea;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Add padding to body to account for fixed navbar */
+body {
+    padding-top: 60px;
+}
+</style>
+
+<!-- Optional: JavaScript to set active state based on current page -->
+<script>
+// Auto-detect current page and set active class
+document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname.split('/').pop();
+    
+    document.querySelectorAll('.version-tab').forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.getAttribute('href') === currentPage) {
+            tab.classList.add('active');
+        }
+    });
+});
+</script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Core System Modules Documentation</h1>
+            <div class="subtitle">Vinzons Pilot Elementary School (VPES)</div>
+            <div class="subtitle">Technical Implementation Document</div>
+        </div>
+
+        <!-- Module 1 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">1. Application Submission Transaction Handler <span class="language-tag">PHP</span></div>
+                <div class="module-name">Module: api/submit_application.php → Application::create()</div>
+            </div>
+            <div class="code-block"><span class="code-keyword">public function</span> create($data, $user_id = <span class="code-keyword">null</span>, $firebase_uid = <span class="code-keyword">null</span>) {
+    <span class="code-keyword">try</span> {
+        $this->conn->beginTransaction();
+        <span class="code-comment">// Generates unique application ID in format VPES-YYYY-XXXXX</span>
+        $app_id = $this->generateApplicationId();
+        
+        <span class="code-comment">// Checks if submission token already exists in session to prevent duplicates</span>
+        <span class="code-keyword">if</span> (in_array($token, $_SESSION[<span class="code-string">'processed_tokens'</span>])) {
+            <span class="code-keyword">throw new</span> Exception(<span class="code-string">'Duplicate submission detected'</span>);
+        }
+        
+        <span class="code-comment">// Inserts application data with 50+ fields in single query</span>
+        $query = <span class="code-string">"INSERT INTO applications (...) VALUES (...)"</span>;
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute($values);
+        
+        <span class="code-comment">// Commits transaction if all operations succeed</span>
+        $this->conn->commit();
+        <span class="code-keyword">return</span> [<span class="code-string">'success'</span> => <span class="code-keyword">true</span>, <span class="code-string">'reference_number'</span> => $app_id];
+    } <span class="code-keyword">catch</span> (Exception $e) {
+        <span class="code-comment">// Rolls back all changes if any error occurs</span>
+        $this->conn->rollBack();
+        <span class="code-keyword">throw</span> $e;
+    }
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong> Handles the complete application submission process with database transaction support. Prevents duplicate submissions using session tokens and ensures data consistency through atomic operations.
+            </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">2. Form Validation System <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/applicationform.js → FormValidator::validateForm()</div>
+            </div>
+            <div class="code-block">validateForm() {
+    <span class="code-comment">// Clears previous validation errors</span>
+    <span class="code-keyword">this</span>.errors.clear();
+    <span class="code-keyword">let</span> isValid = <span class="code-keyword">true</span>;
+    <span class="code-keyword">let</span> firstInvalidField = <span class="code-keyword">null</span>;
+    
+    <span class="code-comment">// Validates all required fields that are not disabled</span>
+    <span class="code-keyword">const</span> requiredFields = <span class="code-keyword">this</span>.form.querySelectorAll(<span class="code-string">'[required]:not(:disabled)'</span>);
+    requiredFields.forEach(field => {
+        <span class="code-keyword">if</span> (!<span class="code-keyword">this</span>.validateField(field) && !firstInvalidField) {
+            firstInvalidField = field;
+            isValid = <span class="code-keyword">false</span>;
+        }
+    });
+    
+    <span class="code-comment">// Scrolls to first error and displays error summary</span>
+    <span class="code-keyword">if</span> (!isValid && firstInvalidField) {
+        <span class="code-keyword">this</span>.scrollToError(firstInvalidField);
+        <span class="code-keyword">this</span>.showSummaryError();
+    }
+    <span class="code-keyword">return</span> isValid;
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong> Performs comprehensive form validation including required fields, format checking (email, phone), and business rules (age limits, LRN format). Provides visual feedback and auto-scrolls to errors.
+            </div>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">3. Document Upload Handler <span class="language-tag">PHP</span></div>
+                <div class="module-name">Module: api/upload_document_enhanced.php</div>
+            </div>
+            <div class="code-block"><span class="code-comment">// File size validation (5MB limit)</span>
+<span class="code-keyword">if</span> ($file[<span class="code-string">'size'</span>] > 5 * 1024 * 1024) {
+    <span class="code-keyword">throw new</span> Exception(<span class="code-string">'File size must be less than 5MB'</span>);
+}
+
+<span class="code-comment">// File type validation</span>
+$allowed_types = [<span class="code-string">'image/jpeg'</span>, <span class="code-string">'image/jpg'</span>, <span class="code-string">'image/png'</span>, <span class="code-string">'application/pdf'</span>];
+<span class="code-keyword">if</span> (!in_array($file[<span class="code-string">'type'</span>], $allowed_types)) {
+    <span class="code-keyword">throw new</span> Exception(<span class="code-string">'Invalid file type'</span>);
+}
+
+<span class="code-comment">// Generates unique filename with timestamp and random ID</span>
+$filename = $db_application_id . <span class="code-string">'_'</span> . $document_type . <span class="code-string">'_'</span> . time() . <span class="code-string">'_'</span> . uniqid() . <span class="code-string">'.'</span> . $file_extension;
+move_uploaded_file($file[<span class="code-string">'tmp_name'</span>], $file_path);
+
+<span class="code-comment">// Stores file metadata in database</span>
+$query = <span class="code-string">"INSERT INTO documents (application_id, document_type, file_name, file_path, file_size, mime_type) 
+         VALUES (?, ?, ?, ?, ?, ?)"</span>;
+$stmt->execute([$db_application_id, $document_type, $file[<span class="code-string">'name'</span>], $relative_path, $file[<span class="code-string">'size'</span>], $file[<span class="code-string">'type'</span>]]);</div>
+            <div class="description">
+                <strong>Purpose:</strong> Manages document uploads with validation for file size and type. Creates unique filenames to prevent conflicts and stores file metadata in the database for tracking.
+            </div>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">4. Firebase Authentication Integration <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/landingPage.js</div>
+            </div>
+            <div class="code-block">onAuthStateChanged(auth, <span class="code-keyword">async</span> (user) => {
+    <span class="code-keyword">if</span> (user && user.emailVerified) {
+        <span class="code-comment">// Updates last login timestamp in Firestore</span>
+        <span class="code-keyword">const</span> userRef = doc(db, <span class="code-string">'users'</span>, user.uid);
+        <span class="code-keyword">await</span> setDoc(userRef, { 
+            lastLoginAt: serverTimestamp() 
+        }, { merge: <span class="code-keyword">true</span> });
+        
+        <span class="code-comment">// Updates UI to show authenticated state</span>
+        showAuthenticatedUI(user);
+    } <span class="code-keyword">else</span> {
+        <span class="code-comment">// Shows guest interface for non-authenticated users</span>
+        showGuestUI();
+    }
+});</div>
+            <div class="description">
+                <strong>Purpose:</strong> Monitors authentication state changes and synchronizes user data between Firebase and MySQL. Handles both authenticated and guest user interfaces.
+            </div>
+        </div>
+
+        <!-- Module 5 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">5. Philippine Location API Integration <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/applicationform.js → PhilippineLocationSelector</div>
+            </div>
+            <div class="code-block"><span class="code-keyword">async</span> loadProvinces(selectedCode = <span class="code-string">""</span>) {
+    <span class="code-comment">// Fetches province data from Philippine Standard Geographic Code API</span>
+    <span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(<span class="code-string">"https://psgc.gitlab.io/api/provinces/"</span>);
+    <span class="code-keyword">const</span> provinces = <span class="code-keyword">await</span> response.json();
+    
+    <span class="code-comment">// Populates dropdown with sorted province names</span>
+    provinces.sort((a, b) => a.name.localeCompare(b.name));
+    provinces.forEach((province) => {
+        <span class="code-keyword">const</span> option = document.createElement(<span class="code-string">"option"</span>);
+        option.value = province.code;
+        option.textContent = province.name.toUpperCase();
+        <span class="code-keyword">this</span>.provinceSelect.appendChild(option);
+    });
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong> Integrates with PSGC API to provide accurate Philippine location data. Implements cascading dropdowns for province, municipality, and barangay selection.
+            </div>
+        </div>
+
+        <!-- Module 6 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">6. Session Storage Auto-Save <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/applicationform.js → FormAutoSave</div>
+            </div>
+            <div class="code-block">saveFormData() {
+    <span class="code-keyword">const</span> formData = <span class="code-keyword">new</span> FormData(<span class="code-keyword">this</span>.form);
+    <span class="code-keyword">const</span> data = {};
+    
+    <span class="code-comment">// Converts form data to object for storage</span>
+    <span class="code-keyword">for</span> (<span class="code-keyword">let</span> [key, value] <span class="code-keyword">of</span> formData.entries()) {
+        <span class="code-keyword">if</span> (data[key]) {
+            <span class="code-comment">// Handles multiple values (checkboxes)</span>
+            data[key] = Array.isArray(data[key]) ? [...data[key], value] : [data[key], value];
+        } <span class="code-keyword">else</span> {
+            data[key] = value;
+        }
+    }
+    
+    <span class="code-comment">// Saves to sessionStorage with timestamp</span>
+    data.lastSaved = <span class="code-keyword">new</span> Date().toISOString();
+    sessionStorage.setItem(<span class="code-keyword">this</span>.storageKey, JSON.stringify(data));
+    <span class="code-keyword">this</span>.showSaveIndicator();
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong> Automatically saves form progress to prevent data loss. Allows users to continue incomplete applications and handles browser refresh/navigation.
+            </div>
+        </div>
+
+        <!-- Module 7 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">7. Dashboard Data Synchronization <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/studentDashboard.js</div>
+            </div>
+            <div class="code-block"><span class="code-keyword">async</span> loadApplicationData() {
+    <span class="code-comment">// Gets fresh authentication token</span>
+    <span class="code-keyword">const</span> idToken = <span class="code-keyword">await</span> currentUser.getIdToken(<span class="code-keyword">true</span>);
+    
+    <span class="code-comment">// Fetches application data with authentication</span>
+    <span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(apiUrl, {
+        headers: {
+            <span class="code-string">'Authorization'</span>: <span class="code-string">`Bearer ${idToken}`</span>,
+            <span class="code-string">'Content-Type'</span>: <span class="code-string">'application/json'</span>
+        }
+    });
+    
+    <span class="code-comment">// Updates all dashboard sections with latest data</span>
+    <span class="code-keyword">if</span> (result.success) {
+        updateDashboardFromAPI(result.data);
+        populateAllSections(result.data);
+    }
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong> Retrieves and displays real-time application status and documents. Implements auto-refresh mechanism for authenticated users to show latest updates.
+            </div>
+        </div>
+
+        <!-- Module 8 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">8. Password Strength Validation <span class="language-tag">JavaScript</span></div>
+                <div class="module-name">Module: JS/loginSignUp.js</div>
+            </div>
+            <div class="code-block">validatePassword(password) {
+    <span class="code-comment">// Checks multiple password requirements</span>
+    <span class="code-keyword">const</span> requirements = {
+        minLength: password.length >= 8,
+        hasUppercase: /[A-Z]/.test(password),
+        hasLowercase: /[a-z]/.test(password),
+        hasNumber: /\d/.test(password)
+    };
+    
+    <span class="code-comment">// Returns validation status and missing requirements</span>
+    <span class="code-keyword">const</span> isValid = Object.values(requirements).every(req => req);
+    <span class="code-keyword">return</span> { isValid, requirements };
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong> Enforces password complexity requirements for security. Provides real-time feedback on password strength during registration.
+            </div>
+        </div>
+
+        <!-- Module 9 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">9. Database Location Decoder <span class="language-tag">PHP</span></div>
+                <div class="module-name">Module: classes/Application.php → decodeLocation()</div>
+            </div>
+            <div class="code-block"><span class="code-keyword">private function</span> decodeLocation($code, $type = <span class="code-string">'province'</span>, $parentCode = <span class="code-keyword">null</span>) {
+    <span class="code-comment">// Checks cache to avoid repeated API calls</span>
+    $cache_key = <span class="code-string">"{$type}_{$code}"</span>;
+    <span class="code-keyword">if</span> (isset($this->location_cache[$cache_key])) {
+        <span class="code-keyword">return</span> $this->location_cache[$cache_key];
+    }
+    
+    <span class="code-comment">// Fetches location name from PSGC API based on code</span>
+    $url = <span class="code-string">"https://psgc.gitlab.io/api/provinces/{$parentCode}/cities-municipalities/"</span>;
+    $data = @file_get_contents($url);
+    $locations = json_decode($data, <span class="code-keyword">true</span>);
+    
+    <span class="code-comment">// Finds matching location and caches result</span>
+    <span class="code-keyword">foreach</span> ($locations <span class="code-keyword">as</span> $location) {
+        <span class="code-keyword">if</span> ($location[<span class="code-string">'code'</span>] === $code) {
+            $name = $location[<span class="code-string">'name'</span>];
+            $this->location_cache[$cache_key] = $name;
+            <span class="code-keyword">return</span> $name;
+        }
+    }
+}</div>
+            <div class="description">
+                <strong>Purpose:</strong> Converts location codes to readable names for database storage. Implements caching to reduce API calls and improve performance.
+            </div>
+        </div>
+
+        <!-- Module 10 -->
+        <div class="module">
+            <div class="module-header">
+                <div class="module-number">10. Application Status Update Handler <span class="language-tag">PHP</span></div>
+                <div class="module-name">Module: api/update_application_status.php</div>
+            </div>
+            <div class="code-block"><span class="code-comment">// Updates application status with validation</span>
+$query = <span class="code-string">"UPDATE applications SET status = ?, updated_at = NOW() WHERE id = ?"</span>;
+$stmt = $db->prepare($query);
+$stmt->execute([$status, $application_id]);
+
+<span class="code-comment">// Logs status change for audit trail</span>
+$log_query = <span class="code-string">"INSERT INTO application_logs (application_id, action, description, performed_by) 
+             VALUES (?, 'STATUS_CHANGE', ?, ?)"</span>;
+$log_stmt = $db->prepare($log_query);
+$log_stmt->execute([$application_id, <span class="code-string">"Status changed to {$status}"</span>, $user_id]);</div>
+            <div class="description">
+                <strong>Purpose:</strong> Manages application lifecycle states (PENDING_REVIEW, APPROVED, REJECTED). Maintains audit trail of all status changes for accountability.
+            </div>
+        </div>
+
+        <div class="metadata">
+            <p><strong>Document Version:</strong> 1.0</p>
+            <p><strong>System:</strong> Vinzons Pilot Elementary School (VPES)</p>
+            <p><strong>Technologies:</strong> PHP 7.4+, JavaScript ES6+, MySQL 5.7+, Firebase Authentication</p>
+            <p><strong>Prepared for:</strong> Capstone Project Submission</p>
+            <p><strong>Date:</strong> September 2025</p>
+        </div>
+    </div>
+</body>
+</html>
